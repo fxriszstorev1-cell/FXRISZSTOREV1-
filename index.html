@@ -1,0 +1,369 @@
+ <!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FXRISZSTOREV1</title>
+
+<style>
+* {
+box-sizing:border-box;
+}
+
+body {
+margin:0;
+font-family:Arial,sans-serif;
+background:#080d1b;
+color:white;
+}
+
+header {
+background:#101c38;
+padding:30px 15px;
+text-align:center;
+border-bottom:2px solid #287bff;
+}
+
+header h1 {
+color:#3992ff;
+margin:0;
+font-size:28px;
+}
+
+header p {
+color:#c5d4ee;
+}
+
+.container {
+max-width:520px;
+margin:25px auto;
+padding:15px;
+}
+
+.card {
+background:#14213d;
+padding:22px;
+border-radius:15px;
+margin-bottom:20px;
+border:1px solid #263e68;
+}
+
+h2 {
+color:#55a0ff;
+}
+
+.badge {
+display:inline-block;
+background:#075e36;
+color:#65ffb1;
+padding:7px 12px;
+border-radius:20px;
+font-size:12px;
+margin-bottom:12px;
+}
+
+.badge2 {
+background:#713b13;
+color:#ffd18b;
+}
+
+label {
+display:block;
+margin-top:16px;
+margin-bottom:8px;
+}
+
+input,select {
+width:100%;
+padding:14px;
+border-radius:8px;
+border:1px solid #45628f;
+background:#0b1428;
+color:white;
+font-size:15px;
+}
+
+.price {
+margin-top:20px;
+padding:18px;
+background:#0b1428;
+border-radius:10px;
+text-align:center;
+}
+
+.price h1 {
+color:#45a0ff;
+font-size:30px;
+}
+
+button {
+width:100%;
+padding:16px;
+border:none;
+border-radius:9px;
+background:#087bff;
+color:white;
+font-size:16px;
+font-weight:bold;
+margin-top:20px;
+}
+
+button:active {
+background:#005dcc;
+}
+
+footer {
+text-align:center;
+padding:25px;
+color:#9aaccb;
+font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>FXRISZSTOREV1</h1>
+<p>YOUR TRUSTED DIGITAL SERVICE</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>🛒 ORDER SERVICE</h2>
+
+<label>Nama pelanggan</label>
+<input id="name" placeholder="Masukkan nama anda">
+
+<label>Kategori service</label>
+
+<select id="category" onchange="updateServices()">
+<option value="original">🇲🇾 Original Malaysia</option>
+<option value="refill">🌐 TikTok No Refill</option>
+</select>
+
+<label>Pilih service</label>
+
+<select id="service" onchange="updatePackages()">
+</select>
+
+<label>Pilih pakej</label>
+
+<select id="package" onchange="calculate()">
+</select>
+
+<label>Pautan akaun / video</label>
+<input id="link" placeholder="Masukkan pautan di sini">
+
+<div class="price">
+<p>JUMLAH BAYARAN</p>
+<h1 id="total">RM0.00</h1>
+<p id="serviceInfo"></p>
+</div>
+
+<button onclick="order()">
+ORDER SEKARANG
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>💳 PEMBAYARAN</h2>
+<p>✔ DuitNow</p>
+<p>✔ TNG eWallet</p>
+<p>✔ ShopeePay</p>
+
+</div>
+
+<div class="card">
+
+<h2>📞 CUSTOMER SERVICE</h2>
+
+<p>Perlukan bantuan? Hubungi kami melalui WhatsApp.</p>
+
+<button onclick="window.open('https://wa.me/60176424784')">
+WHATSAPP KAMI
+</button>
+
+</div>
+
+</div>
+
+<footer>
+© 2026 FXRISZSTOREV1
+<br>ALL RIGHTS RESERVED
+</footer>
+
+<script>
+
+const services = {
+
+original: {
+
+"Share": [
+[20,2],[50,4],[100,5],[150,8]
+],
+
+"Save": [
+[20,3],[30,5],[50,6],[80,7],[100,8]
+],
+
+"Comment": [
+[10,2],[20,4],[30,6],[50,8],[80,10],[100,13]
+],
+
+"Like": [
+[20,3],[30,4],[50,7],[80,8],[100,10],[200,15]
+],
+
+"Followers": [
+[10,2],[20,4],[30,6],[50,8],[80,11],
+[100,15],[200,21],[300,30],[500,50]
+]
+
+},
+
+refill: {
+
+"TikTok Views": [
+[1000,1],[3000,3],[15000,5],
+[20000,6],[50000,9],[1000000,135]
+],
+
+"TikTok Save": [
+[1000,1.20],[3000,2.20],[6000,3],
+[15000,7.20],[20000,11]
+],
+
+"TikTok Share": [
+[1000,1.50],[3000,2.60],[6000,5],[15000,11]
+]
+
+}
+
+};
+
+function updateServices() {
+
+const category = document.getElementById("category").value;
+const service = document.getElementById("service");
+
+service.innerHTML = "";
+
+Object.keys(services[category]).forEach(name => {
+
+let option = document.createElement("option");
+
+option.value = name;
+option.textContent = name;
+
+service.appendChild(option);
+
+});
+
+updatePackages();
+
+}
+
+function updatePackages() {
+
+const category = document.getElementById("category").value;
+const name = document.getElementById("service").value;
+
+const pack = document.getElementById("package");
+
+pack.innerHTML = "";
+
+services[category][name].forEach((item,index) => {
+
+let option = document.createElement("option");
+
+option.value = index;
+
+option.textContent =
+item[0].toLocaleString("en-US") +
+" - RM" + item[1].toFixed(2);
+
+pack.appendChild(option);
+
+});
+
+calculate();
+
+}
+
+function calculate() {
+
+const category = document.getElementById("category").value;
+const name = document.getElementById("service").value;
+
+const index = document.getElementById("package").value;
+
+if(index === "") return;
+
+const item = services[category][name][index];
+
+document.getElementById("total").textContent =
+"RM" + item[1].toFixed(2);
+
+document.getElementById("serviceInfo").textContent =
+category === "original"
+? "Original Malaysia"
+: "No Refill";
+
+}
+
+function order() {
+
+const name = document.getElementById("name").value.trim();
+const link = document.getElementById("link").value.trim();
+
+const category = document.getElementById("category").value;
+const service = document.getElementById("service").value;
+
+const index = document.getElementById("package").value;
+
+if(!name || !link) {
+
+alert("Sila lengkapkan semua maklumat!");
+return;
+
+}
+
+const item = services[category][service][index];
+
+const type = category === "original"
+? "ORIGINAL MALAYSIA"
+: "TIKTOK NO REFILL";
+
+const message =
+
+"🛒 ORDER FXRISZSTOREV1\n\n" +
+
+"Nama: " + name + "\n" +
+"Kategori: " + type + "\n" +
+"Service: " + service + "\n" +
+"Pakej: " + item[0] + "\n" +
+"Harga: RM" + item[1].toFixed(2) + "\n" +
+"Pautan: " + link + "\n\n" +
+
+"Saya ingin membuat pesanan.";
+
+window.open(
+"https://wa.me/60176424784?text=" +
+encodeURIComponent(message),
+"_blank"
+);
+
+}
+
+updateServices();
+
+</script>
+
+</body>
+</html>

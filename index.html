@@ -1,369 +1,180 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ms">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>FXRISZSTOREV1</title>
-
+<meta name="theme-color" content="#080d1b">
+<title>FXRISZSTOREV1 | Digital Services</title>
 <style>
-* {
-box-sizing:border-box;
-}
-
-body {
-margin:0;
-font-family:Arial,sans-serif;
-background:#080d1b;
-color:white;
-}
-
-header {
-background:#101c38;
-padding:30px 15px;
-text-align:center;
-border-bottom:2px solid #287bff;
-}
-
-header h1 {
-color:#3992ff;
-margin:0;
-font-size:28px;
-}
-
-header p {
-color:#c5d4ee;
-}
-
-.container {
-max-width:520px;
-margin:25px auto;
-padding:15px;
-}
-
-.card {
-background:#14213d;
-padding:22px;
-border-radius:15px;
-margin-bottom:20px;
-border:1px solid #263e68;
-}
-
-h2 {
-color:#55a0ff;
-}
-
-.badge {
-display:inline-block;
-background:#075e36;
-color:#65ffb1;
-padding:7px 12px;
-border-radius:20px;
-font-size:12px;
-margin-bottom:12px;
-}
-
-.badge2 {
-background:#713b13;
-color:#ffd18b;
-}
-
-label {
-display:block;
-margin-top:16px;
-margin-bottom:8px;
-}
-
-input,select {
-width:100%;
-padding:14px;
-border-radius:8px;
-border:1px solid #45628f;
-background:#0b1428;
-color:white;
-font-size:15px;
-}
-
-.price {
-margin-top:20px;
-padding:18px;
-background:#0b1428;
-border-radius:10px;
-text-align:center;
-}
-
-.price h1 {
-color:#45a0ff;
-font-size:30px;
-}
-
-button {
-width:100%;
-padding:16px;
-border:none;
-border-radius:9px;
-background:#087bff;
-color:white;
-font-size:16px;
-font-weight:bold;
-margin-top:20px;
-}
-
-button:active {
-background:#005dcc;
-}
-
-footer {
-text-align:center;
-padding:25px;
-color:#9aaccb;
-font-size:13px;
-}
+:root{--bg:#070c19;--panel:#111d37;--panel2:#0b1428;--blue:#1688ff;--cyan:#38d9ff;--muted:#b7c8e5}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:radial-gradient(circle at top,#102c59 0,#070c19 48%);color:#fff}
+header{text-align:center;padding:28px 16px 22px;border-bottom:1px solid #1e69bd;background:#09152b}
+.logo{width:min(230px,70vw);height:auto;border-radius:18px;display:block;margin:0 auto 12px}
+header h1{font-size:25px;margin:8px 0;color:#69b7ff;letter-spacing:1px}
+header p{margin:0;color:var(--muted);font-size:13px;letter-spacing:1.5px}
+.container{width:min(620px,100%);margin:22px auto;padding:0 14px}
+.card{background:linear-gradient(145deg,#142342,#0d1830);border:1px solid #244574;border-radius:17px;padding:20px;margin-bottom:17px;box-shadow:0 10px 28px #0005}
+h2{font-size:19px;color:#69b7ff;margin:0 0 16px}
+label{display:block;margin:15px 0 7px;font-weight:bold;font-size:14px}
+input,select{width:100%;padding:14px;border:1px solid #42618e;border-radius:9px;background:#071226;color:#fff;font-size:15px}
+select:focus,input:focus{outline:2px solid #1688ff}
+.price{margin-top:18px;padding:17px;background:#071226;border:1px solid #1e477a;border-radius:12px;text-align:center}
+.price small{color:var(--muted)}
+.price strong{display:block;color:#53baff;font-size:31px;margin:7px 0}
+.info{font-size:13px;color:#a9c5e8;line-height:1.5}
+button,.button{display:block;width:100%;padding:15px;border:0;border-radius:10px;background:linear-gradient(90deg,#087bff,#05b9e8);color:white;font-weight:bold;font-size:15px;text-align:center;text-decoration:none;margin-top:17px;cursor:pointer}
+.button.secondary{background:#123c70;border:1px solid #277acb}
+.badge{display:inline-block;background:#075e36;color:#8dffbd;border-radius:20px;padding:6px 10px;font-size:12px;margin-bottom:10px}
+.notice{color:#ffd98b;background:#392b12;border:1px solid #70521c;padding:12px;border-radius:10px;font-size:13px;line-height:1.5}
+footer{text-align:center;color:#91a7c8;font-size:12px;padding:22px}
+@media(min-width:600px){.container{padding:0 18px}.card{padding:24px}}
 </style>
 </head>
-
 <body>
-
 <header>
-<h1>FXRISZSTOREV1</h1>
-<p>YOUR TRUSTED DIGITAL SERVICE</p>
+  <img class="logo" src="logo-fxriszstorev1.jpg" alt="Logo FXRISZSTOREV1">
+  <h1>FXRISZSTOREV1</h1>
+  <p>YOUR TRUSTED DIGITAL SERVICE</p>
 </header>
 
-<div class="container">
+<main class="container">
+  <section class="card">
+    <h2>🛒 BUAT PESANAN</h2>
+    <span class="badge">🇲🇾 ORIGINAL MALAYSIA 100%</span>
+    <label for="customer">Nama pelanggan</label>
+    <input id="customer" type="text" maxlength="80" placeholder="Masukkan nama anda">
 
-<div class="card">
+    <label for="platform">Pilih kategori</label>
+    <select id="platform" onchange="updateServices()">
+      <option value="TikTok">TikTok</option>
+      <option value="Instagram">Instagram</option>
+      <option value="Facebook">Facebook</option>
+    </select>
 
-<h2>🛒 ORDER SERVICE</h2>
+    <label for="service">Pilih service</label>
+    <select id="service" onchange="updatePackages()"></select>
 
-<label>Nama pelanggan</label>
-<input id="name" placeholder="Masukkan nama anda">
+    <label for="pack">Pilih pakej</label>
+    <select id="pack" onchange="calculate()"></select>
 
-<label>Kategori service</label>
+    <label for="accountLink">Pautan akaun / video</label>
+    <input id="accountLink" type="url" placeholder="Tampal pautan di sini">
 
-<select id="category" onchange="updateServices()">
-<option value="original">🇲🇾 Original Malaysia</option>
-<option value="refill">🌐 TikTok No Refill</option>
-</select>
+    <div class="price">
+      <small>JUMLAH BAYARAN</small>
+      <strong id="total">RM0.00</strong>
+      <div id="packageInfo" class="info"></div>
+    </div>
+    <button type="button" onclick="sendOrder()">ORDER SEKARANG</button>
+    <p class="info">Semak kategori, service, pakej dan pautan sebelum menghantar pesanan.</p>
+  </section>
 
-<label>Pilih service</label>
+  <section class="card">
+    <h2>💳 PEMBAYARAN TNG eWALLET</h2>
+    <p class="info">Imbas QR di bawah untuk membuat pembayaran.</p>
+    <img src="payment-qr.jpg" alt="QR pembayaran Touch 'n Go eWallet"
+         style="display:block;width:100%;max-width:420px;height:auto;margin:14px auto;border-radius:12px;background:#fff">
+    <p class="info"><strong>Nama penerima:</strong> Muhammad Faris bin Abdullah Sani<br>
+    <strong>No. akaun:</strong> 151468097619</p>
+    <div class="notice">Selepas membuat pembayaran, hantar resit bersama maklumat pesanan melalui WhatsApp. Resit sahaja bukan pengesahan bayaran — pesanan hanya akan diproses selepas bayaran disahkan telah diterima. Jangan kongsi OTP, PIN atau kata laluan.</div>
+  </section>
 
-<select id="service" onchange="updatePackages()">
-</select>
+  <section class="card">
+    <h2>⭐ CUSTOMER FEEDBACK</h2>
+    <p class="info">Lihat maklum balas pelanggan melalui saluran Telegram kami.</p>
+    <a class="button secondary" href="https://t.me/feedbackfxriszstore" target="_blank" rel="noopener">LIHAT CUSTOMER FEEDBACK</a>
+  </section>
 
-<label>Pilih pakej</label>
+  <section class="card">
+    <h2>📞 CUSTOMER SERVICE</h2>
+    <p class="info">Perlukan bantuan? Hubungi kami melalui WhatsApp.</p>
+    <a class="button" href="https://wa.me/60176424784" target="_blank" rel="noopener">WHATSAPP KAMI</a>
+  </section>
+</main>
 
-<select id="package" onchange="calculate()">
-</select>
-
-<label>Pautan akaun / video</label>
-<input id="link" placeholder="Masukkan pautan di sini">
-
-<div class="price">
-<p>JUMLAH BAYARAN</p>
-<h1 id="total">RM0.00</h1>
-<p id="serviceInfo"></p>
-</div>
-
-<button onclick="order()">
-ORDER SEKARANG
-</button>
-
-</div>
-
-<div class="card">
-
-<h2>💳 PEMBAYARAN</h2>
-<p>✔ DuitNow</p>
-<p>✔ TNG eWallet</p>
-<p>✔ ShopeePay</p>
-
-</div>
-
-<div class="card">
-
-<h2>📞 CUSTOMER SERVICE</h2>
-
-<p>Perlukan bantuan? Hubungi kami melalui WhatsApp.</p>
-
-<button onclick="window.open('https://wa.me/60176424784')">
-WHATSAPP KAMI
-</button>
-
-</div>
-
-</div>
-
-<footer>
-© 2026 FXRISZSTOREV1
-<br>ALL RIGHTS RESERVED
-</footer>
+<footer>© 2026 FXRISZSTOREV1<br>ALL RIGHTS RESERVED</footer>
 
 <script>
-
-const services = {
-
-original: {
-
-"Share": [
-[20,2],[50,4],[100,5],[150,8]
-],
-
-"Save": [
-[20,3],[30,5],[50,6],[80,7],[100,8]
-],
-
-"Comment": [
-[10,2],[20,4],[30,6],[50,8],[80,10],[100,13]
-],
-
-"Like": [
-[20,3],[30,4],[50,7],[80,8],[100,10],[200,15]
-],
-
-"Followers": [
-[10,2],[20,4],[30,6],[50,8],[80,11],
-[100,15],[200,21],[300,30],[500,50]
-]
-
-},
-
-refill: {
-
-"TikTok Views": [
-[1000,1],[3000,3],[15000,5],
-[20000,6],[50000,9],[1000000,135]
-],
-
-"TikTok Save": [
-[1000,1.20],[3000,2.20],[6000,3],
-[15000,7.20],[20000,11]
-],
-
-"TikTok Share": [
-[1000,1.50],[3000,2.60],[6000,5],[15000,11]
-]
-
-}
-
+const prices = {
+  "TikTok": {
+    "SHARE": [[20,1.50],[50,2.40],[100,3.80],[150,5.20]],
+    "REPOST": [[20,1.90],[50,3.40],[100,5.50],[200,10.00]],
+    "SAVE": [[20,1.40],[30,2.40],[50,3.40],[80,4.60],[100,5.60],[200,10.60]],
+    "COMMENT RANDOM": [[10,1.30],[20,2.30],[30,3.30],[50,4.30],[80,6.40],[100,7.60],[200,14.80]],
+    "LIKE": [[20,2.30],[30,3.00],[50,4.10],[80,6.30],[100,8.00],[200,14.60],[300,22.30]],
+    "FOLLOWERS": [[10,1.60],[50,6.00],[80,9.00],[100,11.00],[200,19.00],[300,28.00],[500,44.00]]
+  },
+  "Facebook": {
+    "FOLLOWERS": [[10,1.50],[50,5.40],[80,8.00],[100,9.80],[200,18.70]],
+    "LIKE": [[20,2.10],[30,2.60],[50,3.80],[80,5.40],[100,6.50],[150,9.40]],
+    "COMMENT RANDOM": [[10,1.70],[20,2.40],[30,3.16],[50,4.60],[80,6.70],[100,8.20]]
+  },
+  "Instagram": {
+    "FOLLOWERS": [[10,1.50],[50,5.20],[80,7.80],[100,9.80],[200,18.00],[300,26.50],[500,43.50]],
+    "LIKE": [[20,1.90],[50,3.40],[100,5.80],[200,10.60],[300,15.60]],
+    "REPOST": [[20,1.90],[30,2.35],[50,3.25],[100,5.50]],
+    "SAVE": [[20,1.92],[30,2.38],[50,3.35],[80,4.68],[100,5.60]],
+    "COMMENT RANDOM": [[10,1.68],[20,2.36],[30,3.06],[50,4.45],[80,6.44],[100,7.95]]
+  }
 };
 
-function updateServices() {
-
-const category = document.getElementById("category").value;
-const service = document.getElementById("service");
-
-service.innerHTML = "";
-
-Object.keys(services[category]).forEach(name => {
-
-let option = document.createElement("option");
-
-option.value = name;
-option.textContent = name;
-
-service.appendChild(option);
-
-});
-
-updatePackages();
-
+function money(n){return "RM" + Number(n).toFixed(2)}
+function updateServices(){
+  const platform=document.getElementById("platform").value;
+  const service=document.getElementById("service");
+  service.innerHTML="";
+  Object.keys(prices[platform]).forEach(name=>{
+    const option=document.createElement("option");
+    option.value=name; option.textContent=name; service.appendChild(option);
+  });
+  updatePackages();
 }
-
-function updatePackages() {
-
-const category = document.getElementById("category").value;
-const name = document.getElementById("service").value;
-
-const pack = document.getElementById("package");
-
-pack.innerHTML = "";
-
-services[category][name].forEach((item,index) => {
-
-let option = document.createElement("option");
-
-option.value = index;
-
-option.textContent =
-item[0].toLocaleString("en-US") +
-" - RM" + item[1].toFixed(2);
-
-pack.appendChild(option);
-
-});
-
-calculate();
-
+function updatePackages(){
+  const platform=document.getElementById("platform").value;
+  const service=document.getElementById("service").value;
+  const pack=document.getElementById("pack");
+  pack.innerHTML="";
+  (prices[platform][service]||[]).forEach((item,index)=>{
+    const option=document.createElement("option");
+    option.value=index;
+    option.textContent=item[0].toLocaleString("en-MY")+" / "+money(item[1]);
+    pack.appendChild(option);
+  });
+  calculate();
 }
-
-function calculate() {
-
-const category = document.getElementById("category").value;
-const name = document.getElementById("service").value;
-
-const index = document.getElementById("package").value;
-
-if(index === "") return;
-
-const item = services[category][name][index];
-
-document.getElementById("total").textContent =
-"RM" + item[1].toFixed(2);
-
-document.getElementById("serviceInfo").textContent =
-category === "original"
-? "Original Malaysia"
-: "No Refill";
-
+function calculate(){
+  const platform=document.getElementById("platform").value;
+  const service=document.getElementById("service").value;
+  const index=document.getElementById("pack").value;
+  const item=(prices[platform][service]||[])[index];
+  if(!item){document.getElementById("total").textContent="RM0.00";return;}
+  document.getElementById("total").textContent=money(item[1]);
+  document.getElementById("packageInfo").textContent=platform+" • "+service+" • "+item[0].toLocaleString("en-MY")+" unit";
 }
-
-function order() {
-
-const name = document.getElementById("name").value.trim();
-const link = document.getElementById("link").value.trim();
-
-const category = document.getElementById("category").value;
-const service = document.getElementById("service").value;
-
-const index = document.getElementById("package").value;
-
-if(!name || !link) {
-
-alert("Sila lengkapkan semua maklumat!");
-return;
-
+function sendOrder(){
+  const customer=document.getElementById("customer").value.trim();
+  const link=document.getElementById("accountLink").value.trim();
+  const platform=document.getElementById("platform").value;
+  const service=document.getElementById("service").value;
+  const index=document.getElementById("pack").value;
+  const item=(prices[platform][service]||[])[index];
+  if(!customer||!link||!item){
+    alert("Sila lengkapkan nama, pakej dan pautan akaun/video.");
+    return;
+  }
+  const message=
+    "🛒 ORDER FXRISZSTOREV1\n\n"+
+    "Nama: "+customer+"\n"+
+    "Kategori: "+platform+"\n"+
+    "Service: "+service+"\n"+
+    "Pakej: "+item[0]+"\n"+
+    "Harga: "+money(item[1])+"\n"+
+    "Pautan: "+link+"\n\n"+
+    "Saya ingin membuat pesanan.";
+  window.open("https://wa.me/60176424784?text="+encodeURIComponent(message),"_blank","noopener");
 }
-
-const item = services[category][service][index];
-
-const type = category === "original"
-? "ORIGINAL MALAYSIA"
-: "TIKTOK NO REFILL";
-
-const message =
-
-"🛒 ORDER FXRISZSTOREV1\n\n" +
-
-"Nama: " + name + "\n" +
-"Kategori: " + type + "\n" +
-"Service: " + service + "\n" +
-"Pakej: " + item[0] + "\n" +
-"Harga: RM" + item[1].toFixed(2) + "\n" +
-"Pautan: " + link + "\n\n" +
-
-"Saya ingin membuat pesanan.";
-
-window.open(
-"https://wa.me/60176424784?text=" +
-encodeURIComponent(message),
-"_blank"
-);
-
-}
-
 updateServices();
-
 </script>
-
 </body>
 </html>

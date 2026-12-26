@@ -96,7 +96,7 @@ footer{text-align:center;color:#91a7c8;font-size:12px;padding:22px}
 <footer>© 2026 FXRISZSTOREV1<br>ALL RIGHTS RESERVED</footer>
 
 <script>
-const prices = {
+let prices = {
   "TikTok": {
     "SHARE": [[20,1.50],[50,2.40],[100,3.80],[150,5.20]],
     "REPOST": [[20,1.90],[50,3.40],[100,5.50],[200,10.00]],
@@ -174,6 +174,68 @@ function sendOrder(){
     "Saya ingin membuat pesanan.";
   window.open("https://wa.me/60176424784?text="+encodeURIComponent(message),"_blank","noopener");
 }
+  // SAMBUNGAN SUPABASE
+const SUPABASE_URL = "https://ynrgyaxojffykqfxtgld.supabase.co";
+const SUPABASE_KEY = "sb_publishable_PrG7EhKG0uAM9QdmMVGsLQ_AgGjG7Ux";
+
+async function loadSupabasePrices() {
+  try {
+    const response = await fetch(
+      SUPABASE_URL + "/rest/v1/service_catalog?select=platform,service_name,quantity,price,malaysia_origin,refill_type&is_active=eq.true",
+      {
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "Authorization": "Bearer " + SUPABASE_KEY
+        }
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Gagal mendapatkan katalog harga");
+    }
+
+    const data = await response.json();
+    const newPrices = {};
+
+    data.forEach(row => {
+      if (!newPrices[row.platform]) {
+        newPrices[row.platform] = {};
+      }
+
+      const origin = row.malaysia_origin
+        ? "Malaysia"
+        : "Non-Malaysia";
+
+      const serviceName =
+        row.service_name + " (" + origin + ")";
+
+      if (!newPrices[row.platform][serviceName]) {
+        newPrices[row.platform][serviceName] = [];
+      }
+
+      newPrices[row.platform][serviceName].push([
+        row.quantity,
+        Number(row.price)
+      ]);
+    });
+
+    Object.values(newPrices).forEach(services => {
+      Object.values(services).forEach(packages => {
+        packages.sort((a, b) => a[0] - b[0]);
+      });
+    });
+
+    prices = newPrices;
+    updateServices();
+
+    console.log("Katalog Supabase berjaya dimuatkan:", data.length);
+
+  } catch (error) {
+    console.error("Ralat Supabase:", error);
+  }
+}
+
+loadSupabasePrices();
 updateServices();
 </script>
 </body>

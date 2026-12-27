@@ -133,6 +133,31 @@ footer{text-align:center;color:#91a7c8;font-size:12px;padding:22px}
     <p id="userEmail"></p>
     <p>Kod Referral Anda:</p>
     <h2 id="myReferralCode"></h2>
+    <!-- DASHBOARD AFFILIATE -->
+<div id="affiliate-dashboard" style="margin-top:25px;padding:18px;background:#1e293b;border-radius:12px;color:white;">
+
+  <h2>💰 DASHBOARD AFFILIATE</h2>
+
+  <p>Jumlah rakan dijemput</p>
+  <h3 id="totalReferrals">0</h3>
+
+  <p>Rakan sudah membeli</p>
+  <h3 id="successfulReferrals">0</h3>
+
+  <p>Jumlah komisen</p>
+  <h2 id="totalCommission">RM0.00</h2>
+
+  <p>Komisen belum dibayar</p>
+  <h3 id="unpaidCommission">RM0.00</h3>
+
+  <p>Komisen sudah dibayar</p>
+  <h3 id="paidCommission">RM0.00</h3>
+
+  <button onclick="loadAffiliateStats()" style="padding:10px;background:#2563eb;color:white;border:0;border-radius:6px;">
+    KEMASKINI PENDAPATAN
+  </button>
+
+</div>
     <button onclick="logoutUser()" style="padding:12px;background:#dc2626;color:white;border:0;border-radius:6px;">
       LOG KELUAR
     </button>
@@ -449,6 +474,51 @@ if (savedSession) {
   }
 }
 updateServices();
+  // PAPARAN PENDAPATAN AFFILIATE
+async function loadAffiliateStats() {
+
+  if (!currentSession) return;
+
+  try {
+    const response = await fetch(
+      SUPABASE_URL + "/rest/v1/rpc/get_my_affiliate_stats",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_KEY,
+          "Authorization": "Bearer " + currentSession.access_token
+        },
+        body: JSON.stringify({})
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Gagal mendapatkan data affiliate.");
+    }
+
+    const data = await response.json();
+    const stats = data[0];
+
+    document.getElementById("totalReferrals").textContent =
+      stats.total_referrals;
+
+    document.getElementById("successfulReferrals").textContent =
+      stats.successful_referrals;
+
+    document.getElementById("totalCommission").textContent =
+      "RM" + Number(stats.total_commission).toFixed(2);
+
+    document.getElementById("unpaidCommission").textContent =
+      "RM" + Number(stats.unpaid_commission).toFixed(2);
+
+    document.getElementById("paidCommission").textContent =
+      "RM" + Number(stats.paid_commission).toFixed(2);
+
+  } catch (error) {
+    console.error("Affiliate error:", error);
+  }
+}
 </script>
 </body>
 </html>

@@ -463,7 +463,7 @@ async function showUserAccount(session) {
       "Belum tersedia";
   }
 }
-
+await loadWithdrawableBalance();
 
 async function logoutUser() {
   if (currentSession) {

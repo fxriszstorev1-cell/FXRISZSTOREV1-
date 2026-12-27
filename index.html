@@ -307,7 +307,7 @@ async function registerUser() {
 
   try {
     const response = await fetch(
-      SUPABASE_URL + "/auth/v1/signup",
+      SUPABASE_URL + "/auth/v1/signup?redirect_to=" + encodeURIComponent("https://fxriszstorev1-cell.github.io/FXRISZSTOREV1-/"),
       {
         method: "POST",
         headers: {

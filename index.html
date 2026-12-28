@@ -295,7 +295,7 @@ async function sendOrder() {
         },
         body: JSON.stringify({
           p_platform: platform,
-          p_service: service,
+          p_service: service.replace(/\s+\((Malaysia|Non-Malaysia)\)$/i, ""),
           p_quantity: item[0],
           p_account_link: link
         })
